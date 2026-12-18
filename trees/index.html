@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Tree Traversals — BFS, DFS, Inorder, Preorder, Postorder</title>
+    <meta name="description" content="Watch an array become a binary tree, then step through BFS, DFS, inorder, preorder and postorder traversals with the queue or stack shown live." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="home-link" href="../" title="All topics">←</a>
+      <h1>Tree Traversals</h1>
+      <nav id="tabs" class="tabs" role="tablist"></nav>
+    </header>
+
+    <section class="controls">
+      <label class="lbl" for="arr">Array <span class="hint">(children of index i are at 2i+1 and 2i+2; <code>null</code> = no node)</span></label>
+      <div class="row">
+        <input id="arr" spellcheck="false" autocomplete="off" />
+        <button id="build" class="primary">Build &amp; Run</button>
+        <button id="sample">Sample</button>
+        <button id="random">🎲 Random</button>
+      </div>
+      <div id="arrStrip" class="strip"></div>
+    </section>
+
+    <main class="stage">
+      <div class="treeBox">
+        <div id="blurb" class="blurb"></div>
+        <svg id="tree" role="img" aria-label="Binary tree"></svg>
+        <div class="player">
+          <button id="restart" title="Back to the start">⏮</button>
+          <button id="prev" title="Previous step (←)">◀</button>
+          <button id="play" class="primary" title="Play / pause (space)">❚❚ Pause</button>
+          <button id="next" title="Next step (→)">▶</button>
+          <button id="skip" title="Jump to the result">⏭</button>
+          <label class="speed">Step <input type="range" id="speed" min="300" max="2500" step="100" value="1000" /> <span id="speedVal">1.0 s</span></label>
+          <span id="counter" class="counter"></span>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <div class="lbl" id="phase"></div>
+          <div id="msg" class="msg"></div>
+        </div>
+        <div class="card">
+          <div class="lbl"><span id="dsName">Queue</span> <span class="hint" id="dsHint"></span></div>
+          <div id="ds" class="ds"></div>
+        </div>
+        <div class="card">
+          <div class="lbl">Output</div>
+          <div id="out" class="out"></div>
+        </div>
+        <div class="card">
+          <div class="lbl">Pseudocode</div>
+          <pre id="code" class="code"></pre>
+        </div>
+      </aside>
+    </main>
+
+    <div class="legend">
+      <span><i class="sw idle"></i>Not visited</span>
+      <span><i class="sw wait"></i>In queue / stack</span>
+      <span><i class="sw cur"></i>Current</span>
+      <span><i class="sw done"></i>Visited (with order)</span>
+    </div>
+    <script type="module" src="/src/trees/main.js"></script>
+  </body>
+</html>
