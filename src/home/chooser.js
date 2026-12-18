@@ -4,7 +4,7 @@ import './bg.js';
 // Top-level topics. Each opens its own hub or demo page.
 const TOPICS = [
   {
-    href: './trees/',
+    href: './tree/',
     title: 'Trees',
     tagline: 'BFS · DFS · Inorder · Preorder · Postorder',
     description:
