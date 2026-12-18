@@ -24,12 +24,28 @@ $('tabs').innerHTML = kinds
   .join('');
 $('tabs').addEventListener('click', (e) => {
   const k = e.target.closest('button')?.dataset.k;
-  if (k && k !== S.kind) selectKind(k, true);
+  if (k && k !== S.kind) {
+    history.pushState(null, '', TREE_ROOT + k + '/');
+    selectKind(k, true);
+  }
 });
+
+// URLs: <site>/tree/ opens on BFS; <site>/tree/<kind>/ opens that tab.
+// The build writes a copy of this page at tree/<kind>/index.html for each kind.
+function kindFromPath() {
+  const last = location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop();
+  return kinds.includes(last) ? last : null;
+}
+const TREE_ROOT = (() => {
+  const p = location.pathname.replace(/index\.html$/, '');
+  const k = kindFromPath();
+  return (k ? p.replace(new RegExp(k + '/?$'), '') : p).replace(/\/?$/, '/');
+})();
+$('home').href = TREE_ROOT + '../';
+addEventListener('popstate', () => selectKind(kindFromPath() || 'bfs', true));
 
 function selectKind(k, loadSample) {
   S.kind = k;
-  history.replaceState(null, '', '#' + k);
   for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.k === k);
   const t = TRAVERSALS[k];
   $('blurb').innerHTML = `<b>${t.full}.</b> ${t.blurb}`;
@@ -290,5 +306,7 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') go(S.i - 1);
 });
 
-const initial = location.hash.slice(1);
-selectKind(kinds.includes(initial) ? initial : 'bfs', true);
+// old links used #bfs etc.: move them to the path form
+const fromHash = location.hash.slice(1);
+if (kinds.includes(fromHash)) history.replaceState(null, '', TREE_ROOT + fromHash + '/');
+selectKind(kindFromPath() || 'bfs', true);
