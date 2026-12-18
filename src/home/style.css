@@ -47,6 +47,9 @@ main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; paddin
 
 footer { text-align: center; color: #5c6585; font-size: 12.5px; margin-top: 56px; }
 
+.back { display: inline-block; margin-bottom: 18px; color: var(--muted); text-decoration: none; font-size: 14px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.back:hover { color: var(--text); border-color: #3a4670; }
+
 /* ---------- SVG illustrations ---------- */
 .n { fill: #5b6b8c; stroke: #0a0e1f; stroke-width: 2; }
 .e { stroke: #3c4766; stroke-width: 2; }
@@ -75,6 +78,14 @@ footer { text-align: center; color: #5c6585; font-size: 12.5px; margin-top: 56px
 @keyframes tree-green  { 0% { stroke: #3c4766 } 6%, 60% { stroke: #ffd77a } 68%, 92% { stroke: #2fd27a } 100% { stroke: #3c4766 } }
 @keyframes tree-red    { 0% { stroke: #3c4766 } 6%, 40% { stroke: #ffd77a } 48%, 92% { stroke: #ff3b5c } 100% { stroke: #3c4766 } }
 @keyframes back        { 0% { opacity: 0 } 5%, 92% { opacity: 1 } 100% { opacity: 0 } }
+
+/* Topic cards on the root page */
+.tree .n.bfs { fill: #2a3352; stroke: #4a5680; animation: bfs-lit 5.5s ease infinite both; }
+.tree .nl { fill: #fff; paint-order: stroke; stroke: #0a0e1f; stroke-width: 3px; }
+.graph .n.hot { fill: #ff3b5c; animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.graph .n.cool { fill: #5b9dff; }
+.graph .e.hot { stroke: #ff3b5c; stroke-dasharray: 6 5; animation: flow 1s linear infinite; }
+@keyframes bfs-lit { 0% { fill: #2a3352 } 4% { fill: #ffc23d } 12%, 85% { fill: #2fd27a } 100% { fill: #2a3352 } }
 
 @keyframes pulse { 50% { transform: scale(1.18); } }
 @keyframes breathe { 50% { opacity: .45; } }

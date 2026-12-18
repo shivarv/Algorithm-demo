@@ -4,7 +4,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Multi-page site:
-//   /                      -> hub listing all demos
+//   /                      -> topic chooser (Trees / Graphs)
+//   /trees/                -> tree traversals: BFS, DFS, inorder, preorder, postorder (vanilla SVG)
+//   /graphs/               -> hub listing the graph demos
 //   /sccs-demo/            -> Tarjan's SCC dependency-cycle demo (React)
 //   /dfs-cycle-detection/  -> DFS cycle detection in 3D (vanilla three.js)
 // base './' = relative asset paths, so dist/ works at https://<user>.github.io/<any-repo-name>/
@@ -17,6 +19,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(root, 'index.html'),
+        graphs: resolve(root, 'graphs/index.html'),
+        trees: resolve(root, 'trees/index.html'),
         sccs: resolve(root, 'sccs-demo/index.html'),
         dfs: resolve(root, 'dfs-cycle-detection/index.html'),
       },
