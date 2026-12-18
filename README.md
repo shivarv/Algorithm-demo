@@ -2,7 +2,7 @@
 
 Step-by-step visualisations of tree traversals and graph cycle detection. Static site, no backend.
 
-**Live site:** https://shivarv.github.io/SCC-demo-algo/
+**Live site:** https://shivarv.github.io/Algorithm-demo/
 
 | Path | Demo |
 | --- | --- |
